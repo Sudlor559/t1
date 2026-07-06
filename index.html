@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLATE — AI Video Production Studio (SPA)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrap">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true"></div>
+                <div class="brand-name">SLATE<span>.</span></div>
+            </div>
+            <nav class="steps" aria-label="ขั้นตอนการทำงาน">
+                <div class="step-pill active" id="pill-step1"><span class="dot"></span> Step 1 — วิเคราะห์บท </div>
+                <span class="step-arrow"> → </span>
+                <div class="step-pill" id="pill-step2"><span class="dot"></span> Step 2 — สร้าง Prompt </div>
+            </nav>
+        </header>
+
+        <section class="step-content active" id="step1-section">
+            <main class="stage">
+                <div class="panel">
+                    <p class="eyebrow">Step 1</p>
+                    <h1>ป้อนเนื้อเรื่องของคุณ</h1>
+                    <p class="sub">วาง หรือพิมพ์เนื้อเรื่องที่ต้องการ ระบบจะวิเคราะห์สไตล์ ตัวละคร และแบ่งฉากให้อัตโนมัติก่อนไปขั้นตอนถัดไป</p>
+
+                    <form id="scriptForm">
+                        <label class="field-label" for="storyInput">เนื้อเรื่อง</label>
+                        <textarea id="storyInput" placeholder="พิมพ์หรือวางเนื้อเรื่องที่นี่..." required></textarea>
+                        <div class="row-between">
+                            <span class="char-count" id="charCount">0 ตัวอักษร</span>
+                        </div>
+
+                        <div class="control-line">
+                            <div class="field-inline">
+                                <label class="field-label" for="genreSelect">สไตล์เรื่อง</label>
+                                <select id="genreSelect">
+                                    <option>ให้ AI เลือกให้อัตโนมัติ</option>
+                                    <option>ดราม่า</option>
+                                    <option>สยองขวัญ</option>
+                                    <option>ทริลเลอร์</option>
+                                </select>
+                            </div>
+                            <div class="field-inline">
+                                <label class="field-label" for="sceneMax">จำนวนฉากสูงสุด</label>
+                                <input type="number" id="sceneMax" min="3" max="15" value="5">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="clap-btn" id="submitBtn1">
+                            <span class="clap-stripes stripes-gold" aria-hidden="true"></span>
+                            <div class="clap-body">
+                                <span class="kicker kicker-gold">ACTION</span>
+                                <span id="submitLabel1">เริ่มวิเคราะห์บท</span>
+                            </div>
+                        </button>
+                    </form>
+
+                    <div class="results" id="results1">
+                        <div class="result-panel">
+                            <p class="eyebrow">ผลการวิเคราะห์</p>
+                            <div class="meta-grid">
+                                <div class="meta-card">
+                                    <div class="k">สไตล์เรื่อง</div>
+                                    <div class="v" id="metaGenre">--</div>
+                                </div>
+                                <div class="meta-card">
+                                    <div class="k">จำนวนฉาก</div>
+                                    <div class="v" id="metaScenes">--</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-panel">
+                            <p class="eyebrow">แบ่งฉาก (กดเพื่อดูบทพูด)</p>
+                            <div class="scene-list" id="sceneList1"></div>
+                        </div>
+
+                        <div class="actions-row">
+                            <button class="btn-secondary" id="editBtn" type="button">แก้ไขเนื้อเรื่อง</button>
+                            <button class="btn-confirm btn-gold" id="goToStep2Btn" type="button">ยืนยัน ไป Step 2 →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="preview-panel">
+                    <div class="phone">
+                        <div class="sprockets left"><span></span><span></span><span></span><span></span><span></span></div>
+                        <div class="sprockets right"><span></span><span></span><span></span><span></span><span></span></div>
+                        <div class="tally" id="tally1"><span class="led"></span>รอเนื้อเรื่อง</div>
+                        <div class="scene-count" id="sceneCounter1">00<small>/ SCENES</small></div>
+                        <div class="preview-status" id="previewStatus1">ป้อนเนื้อเรื่องด้านซ้าย แล้วกด ACTION</div>
+                    </div>
+                </aside>
+            </main>
+        </section>
+
+        <section class="step-content" id="step2-section">
+            <main class="stage">
+                <div class="panel">
+                    <p class="eyebrow">Step 2</p>
+                    <h1>ตั้งค่าการสร้าง Prompt ด้วย AI</h1>
+                    <p class="sub">เลือกโมเดลและเอนจินที่ต้องการใช้สำหรับสร้างคำสั่ง (Prompts) สำหรับส่งผลิตงานวิดีโอ</p>
+
+                    <form id="configForm">
+                        <div class="control-grid">
+                            <div class="field-block">
+                                <label class="field-label" for="imgEngine">ภาพนิ่ง (Image Engine)</label>
+                                <select id="imgEngine">
+                                    <option value="Midjourney v6">Midjourney v6</option>
+                                    <option value="Flux.1 Dev">Flux.1 [Dev]</option>
+                                </select>
+                            </div>
+                            <div class="field-block">
+                                <label class="field-label" for="vidEngine">วีดิโอ (Video Engine)</label>
+                                <select id="vidEngine">
+                                    <option value="Runway Gen-3">Runway Gen-3</option>
+                                    <option value="Luma Dream">Luma Dream Machine</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="clap-btn" id="submitBtn2">
+                            <span class="clap-stripes stripes-teal" aria-hidden="true"></span>
+                            <div class="clap-body">
+                                <span class="kicker kicker-teal">ACTION</span>
+                                <span id="submitLabel2">สร้าง AI Prompts ทั้งหมด</span>
+                            </div>
+                        </button>
+                    </form>
+
+                    <div class="results" id="results2">
+                        <p class="eyebrow">AI Prompts ที่สร้างสำเร็จ</p>
+                        <div class="prompt-workspace" id="promptWorkspace"></div>
+
+                        <div class="actions-row">
+                            <button class="btn-secondary" id="backToStep1Btn" type="button">← ย้อนกลับไป Step 1</button>
+                            <button class="btn-confirm btn-teal" id="confirmRenderBtn" type="button">🎬 ส่งเข้าคิวเรนเดอร์ →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="preview-panel">
+                    <div class="phone">
+                        <div class="sprockets left"><span></span><span></span><span></span><span></span><span></span></div>
+                        <div class="sprockets right"><span></span><span></span><span></span><span></span><span></span></div>
+                        <div class="tally" id="tally2"><span class="led"></span>รอการสร้าง Prompt</div>
+                        <div class="engine-tags" id="engineTags">
+                            <div class="tag" id="tagImg">IMG: --</div>
+                            <div class="tag" id="tagVid">VID: --</div>
+                        </div>
+                        <div class="preview-status" id="previewStatus2">กด ACTION เพื่อเจนเนอเรตคำสั่ง</div>
+                    </div>
+                </aside>
+            </main>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
